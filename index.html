@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Builder - Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+<!-- Admin Panel Header -->
+<div class="admin-header">
+    <h1><i class="fas fa-crown"></i> Website Builder Admin Panel</h1>
+    <div class="admin-actions">
+        <button onclick="previewWebsite()"><i class="fas fa-eye"></i> Preview</button>
+        <button onclick="downloadCustomerWebsite()" class="download-btn"><i class="fas fa-download"></i> Download Website</button>
+    </div>
+</div>
+
+<div class="admin-container">
+    <!-- Left Sidebar - Admin Controls -->
+    <div class="admin-sidebar">
+        
+        <!-- Step 1: Customer Name -->
+        <div class="admin-section">
+            <h3><span class="step-number">1</span> Profile Info</h3>
+            <input type="text" id="customerName" placeholder="Enter customer name" value="Your Name">
+            <input type="text" id="customerUsername" placeholder="@username" value="@username">
+            <input type="text" id="customerTagline" placeholder="Tagline/Bio" value="Welcome to my world">
+        </div>
+
+        <!-- Step 2: About Section -->
+        <div class="admin-section">
+            <h3><span class="step-number">2</span> About Section</h3>
+            <textarea id="customerAbout" placeholder="Write about the customer..." rows="4">Click here to write something about yourself...</textarea>
+        </div>
+
+        <!-- Step 3: Skills -->
+        <div class="admin-section">
+            <h3><span class="step-number">3</span> Skills (comma separated)</h3>
+            <input type="text" id="customerSkills" placeholder="Photography, Design, Coding, Music" value="Photography, Design, Coding, Music">
+        </div>
+
+        <!-- Step 4: Hobbies -->
+        <div class="admin-section">
+            <h3><span class="step-number">4</span> Hobbies (comma separated)</h3>
+            <input type="text" id="customerHobbies" placeholder="Traveling, Gaming, Reading, Cooking" value="Traveling, Gaming, Reading, Cooking">
+        </div>
+
+        <!-- Step 5: Social Media Links -->
+        <div class="admin-section">
+            <h3><span class="step-number">5</span> Social Media Links</h3>
+            <div class="social-inputs">
+                <div class="input-group">
+                    <i class="fab fa-instagram"></i>
+                    <input type="text" id="social-instagram" placeholder="Instagram URL">
+                </div>
+                <div class="input-group">
+                    <i class="fab fa-twitter"></i>
+                    <input type="text" id="social-twitter" placeholder="Twitter URL">
+                </div>
+                <div class="input-group">
+                    <i class="fab fa-github"></i>
+                    <input type="text" id="social-github" placeholder="GitHub URL">
+                </div>
+                <div class="input-group">
+                    <i class="fab fa-linkedin-in"></i>
+                    <input type="text" id="social-linkedin" placeholder="LinkedIn URL">
+                </div>
+                <div class="input-group">
+                    <i class="fab fa-youtube"></i>
+                    <input type="text" id="social-youtube" placeholder="YouTube URL">
+                </div>
+                <div class="input-group">
+                    <i class="fab fa-facebook-f"></i>
+                    <input type="text" id="social-facebook" placeholder="Facebook URL">
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6: Profile Photo -->
+        <div class="admin-section">
+            <h3><span class="step-number">6</span> Profile Photo</h3>
+            <input type="file" id="profilePhoto" accept="image/*" class="file-input">
+            <div class="uploaded-count" id="profilePhotoStatus">No photo uploaded</div>
+        </div>
+
+        <!-- Step 7: Upload Photos -->
+        <div class="admin-section">
+            <h3><span class="step-number">7</span> Upload Gallery Photos</h3>
+            <input type="file" id="upload" multiple accept="image/*" class="file-input">
+            <div class="uploaded-count" id="imageCount">0 photos uploaded</div>
+        </div>
+
+        <!-- Step 8: Upload Music -->
+        <div class="admin-section">
+            <h3><span class="step-number">8</span> Upload Music (Auto-play)</h3>
+            <input type="file" id="musicUpload" accept="audio/*" multiple class="file-input">
+            <div class="uploaded-count" id="musicCount">0 tracks uploaded</div>
+            <label class="auto-play-option">
+                <input type="checkbox" id="autoPlayMusic" checked> Auto-play on website load
+            </label>
+        </div>
+
+        <!-- Clear Data -->
+        <div class="admin-section">
+            <button onclick="clearAllData()" class="clear-btn"><i class="fas fa-trash"></i> Clear All Data</button>
+        </div>
+    </div>
+
+    <!-- Right Side - Live Preview -->
+    <div class="admin-preview">
+        <div class="preview-header">
+            <h2><i class="fas fa-desktop"></i> Live Preview</h2>
+            <span class="preview-badge">What customer will see</span>
+        </div>
+        
+        <div class="preview-frame" id="previewFrame">
+            
+            <!-- 3D Instagram Profile Card -->
+            <div class="profile-card-section">
+                <div class="floating-fingers">
+                    <div class="finger finger-left"></div>
+                    <div class="finger finger-right"></div>
+                </div>
+                <div class="glass-card" id="glassCard">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="profile-image-container">
+                            <div class="profile-ring"></div>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Profile" id="previewProfileImage" class="profile-image">
+                        </div>
+                        <h2 class="profile-name" id="previewName">Your Name</h2>
+                        <p class="profile-username" id="previewUsername">@username</p>
+                        <p class="profile-tagline" id="previewTagline">Welcome to my world</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="postCount">0</span>
+                                <span class="stat-label">Posts</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1.2K</span>
+                                <span class="stat-label">Followers</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">500</span>
+                                <span class="stat-label">Following</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="neon-border"></div>
+                </div>
+            </div>
+
+            <!-- 3D Circular Photo Gallery -->
+            <div class="circular-gallery-section">
+                <h2 class="section-title"><i class="fas fa-images"></i> My Gallery</h2>
+                <div class="circular-gallery" id="circularGallery">
+                    <div class="circle-track">
+                        <!-- Photos will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section with Animation -->
+            <div class="skills-section">
+                <h2 class="section-title"><i class="fas fa-star"></i> Skills</h2>
+                <div class="marquee-container">
+                    <div class="marquee-content" id="skillsMarquee">
+                        <!-- Skills will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hobbies Section with Animation -->
+            <div class="hobbies-section">
+                <h2 class="section-title"><i class="fas fa-heart"></i> Hobbies</h2>
+                <div class="marquee-container-reverse">
+                    <div class="marquee-content-reverse" id="hobbiesMarquee">
+                        <!-- Hobbies will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="about-section">
+                <h2><i class="fas fa-user"></i> About Me</h2>
+                <p class="about-text" id="previewAbout">Click here to write something about yourself...</p>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="social-section">
+                <h2><i class="fas fa-link"></i> Connect With Me</h2>
+                <div class="social-links">
+                    <a href="#" class="social-icon instagram" id="preview-instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon twitter" id="preview-twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon github" id="preview-github" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon linkedin" id="preview-linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon youtube" id="preview-youtube" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon facebook" id="preview-facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <h1 class="title">Photo Gallery</h1>
+            <div class="gallery" id="previewGallery"></div>
+
+            <!-- Particles -->
+            <div class="particles" id="particles"></div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>Developed by <span class="hero-name">Hero Ritik</span> <i class="fas fa-heart"></i></p>
+            </footer>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
